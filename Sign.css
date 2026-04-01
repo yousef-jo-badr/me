@@ -1,0 +1,150 @@
+.login {
+  background-color: white;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Arial", sans-serif;
+  padding-top: 20px;
+}
+
+.login__logo {
+  width: 100px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.login__container {
+  width: 350px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 20px 26px;
+  box-sizing: border-box;
+}
+
+.login__container h1 {
+  font-weight: 400;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.login__container h5 {
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login__container input {
+  width: 100%;
+  height: 31px;
+  margin-bottom: 12px;
+  border: 1px solid #a6a6a6;
+  border-radius: 3px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  transition: all 0.1s linear;
+}
+
+.login__container input:focus {
+  border-color: #e77600;
+  box-shadow: 0 0 3px 2px rgba(228, 121, 17, .5);
+  outline: none;
+}
+
+.login__signInButton {
+  background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+  border: 1px solid;
+  width: 100%;
+  height: 30px;
+  border-radius: 3px;
+  cursor: pointer;
+  border-color: #a88734 #9c7e31 #846a29;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.login__signInButton:hover {
+  background: linear-gradient(to bottom, #f5d78e, #eeb933);
+}
+
+.login__disclaimer {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 15px;
+  border-bottom: 1px solid #e7e7e7;
+  padding-bottom: 20px;
+}
+
+.login__help {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #0066c0;
+}
+
+.login__help span:last-child {
+  cursor: pointer;
+}
+
+.login__help span:last-child:hover {
+  text-decoration: underline;
+  color: #c45500;
+}
+
+.login__helpArrow {
+  color: #767676;
+  font-size: 10px;
+  margin-right: 5px;
+}
+
+.login__toggleArea {
+  width: 350px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.login__divider {
+  display: flex;
+  align-items: center;
+  color: #767676;
+  margin-bottom: 15px;
+}
+
+.login__divider::before, .login__divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.login__divider h5 {
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.login__registerButton {
+  background: linear-gradient(to bottom, #f7f8fa, #e7e9ec);
+  border-radius: 3px;
+  width: 100%;
+  height: 30px;
+  border: 1px solid #adb1b8;
+  cursor: pointer;
+  font-size: 13px;
+  border-color: #adb1b8 #a2a6ac #8d9096;
+}
+
+.login__registerButton:hover {
+  background: linear-gradient(to bottom, #e7e9ec, #d8dade);
+}
+
+.login__signInLink {
+  font-size: 13px;
+}
+
+.login__signInLink span {
+  color: #0066c0;
+  cursor: pointer;
+}
+
+.login__signInLink span:hover {
+  text-decoration: underline;
+}

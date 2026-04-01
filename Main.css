@@ -1,0 +1,1002 @@
+/* ========================================
+1. GLOBAL VARIABLES & DESIGN SYSTEM
+========================================
+*/
+:root {
+  /* Colors */
+  --amazon-dark: #0f1111;
+  --amazon-navy: #131921;
+  --amazon-light-navy: #232f3e;
+  --amazon-gold: #febd69;
+  --amazon-orange: #ff9900;
+  --amazon-blue: #007185;
+  
+  /* UI Colors */
+  --bg-main: #f0f2f5;
+  --card-bg: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  
+  /* Shadows (UIverse Inspired) */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-md: 0 8px 24px rgba(149, 157, 165, 0.2);
+  --shadow-lg: 0 20px 40px rgba(0,0,0,0.1);
+  --shadow-glow: 0 0 15px rgba(254, 189, 105, 0.4);
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --border-radius: 12px;
+}
+
+/* ========================================
+2. RESET & BASE STYLES
+========================================
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--amazon-dark);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--amazon-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #37475a;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amazon-orange);
+}
+
+/* ========================================
+3. HEADER & NAVIGATION (Glass & Depth)
+========================================
+*/
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-lg);
+}
+
+.navbar {
+  background: var(--amazon-navy);
+  display: flex;
+  align-items: center;
+  padding: 10px 24px;
+  gap: 20px;
+  height: 70px;
+}
+
+.nav-logo {
+  width: 100px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.2));
+}
+
+.nav-logo:hover {
+  transform: scale(1.05) translateY(-2px);
+  filter: drop-shadow(0 0 8px var(--amazon-gold));
+}
+
+/* Search Container - UIverse Input Style */
+.nav-search-container {
+  flex: 1;
+  display: flex;
+  height: 45px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  border: 2px solid transparent;
+}
+
+.nav-search-container:focus-within {
+  border-color: var(--amazon-orange);
+  box-shadow: 0 0 15px rgba(255, 153, 0, 0.4);
+}
+
+.search-category {
+  background: #f3f3f3;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-right: 1px solid #ddd;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.search-input-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0 15px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-icon-btn {
+  background: var(--amazon-gold);
+  border: none;
+  width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.search-icon-btn:hover {
+  background: var(--amazon-orange);
+}
+
+/* Nav Options */
+.nav-opt {
+  color: white;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+.nav-opt:hover {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.text-xs { font-size: 0.75rem; display: block; opacity: 0.9; }
+.text-sm-bold { font-size: 0.9rem; font-weight: 700; display: block; }
+
+/* Cart Button - UIverse Floating Style */
+.nav-cart-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px 15px;
+  cursor: pointer;
+}
+
+.cart-stack {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--amazon-orange);
+  color: var(--amazon-navy);
+  font-weight: 900;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* ========================================
+4. SUB-NAVBAR (Animated Links)
+========================================
+*/
+.sub-navbar {
+  background: var(--amazon-light-navy);
+  color: white;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.sub-all-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+.sub-all-trigger:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.sub-links-container span {
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.sub-links-container span::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--amazon-gold);
+  transition: var(--transition-smooth);
+  transform: translateX(-50%);
+}
+
+.sub-links-container span:hover::after {
+  width: 80%;
+}
+
+/* ========================================
+5. HERO CAROUSEL (Cinematic)
+========================================
+*/
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  background: #000;
+}
+
+.hero-slide-container {
+  display: flex;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hero-image {
+  min-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+}
+
+.carousel-controls {
+  position: absolute;
+  top: 30%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 10;
+}
+
+.arrow {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center !important;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.arrow:hover {
+  background: white;
+  color: var(--amazon-navy);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+/* ========================================
+6. HOME GRID & CARDS (The "Cool" Factor)
+========================================
+*/
+.home-grid-wrapper {
+  position: relative;
+  margin-top: -300px;
+  padding: 0 30px 50px;
+  z-index: 5;
+}
+
+.featured-quads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* Quad Card Styling */
+.quad-card-container {
+  background: white;
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: var(--transition-smooth);
+}
+
+.quad-card-container:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.quad-card-container h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.quad-image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.quad-item-box {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.quad-item-box img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+
+.quad-item-box:hover img {
+  filter: brightness(0.8);
+}
+
+.quad-item-box span {
+  font-size: 0.8rem;
+  margin-top: 5px;
+  color: #333;
+}
+
+/* Sign In Promo Card (UIverse Gradient Style) */
+.sign-in-promo {
+  background: linear-gradient(135deg, #ffffff 0%, #fef3e2 100%);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ========================================
+7. PRODUCT CARDS (UIverse Luxury Style)
+========================================
+*/
+.product-listing-section {
+  margin-top: 40px;
+}
+
+.section-title {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--amazon-dark);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.product-item {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+  border: 1px solid #eee;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-item:hover {
+  box-shadow: var(--shadow-lg);
+  transform: scale(1.02);
+  border-color: var(--amazon-gold);
+}
+
+/* Image Shimmer Effect on Hover */
+.image-wrapper {
+  height: 200px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: var(--transition-smooth);
+}
+
+.product-item:hover .image-wrapper img {
+  transform: scale(1.1);
+}
+
+.item-title {
+  font-size: 1rem;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.item-rating {
+  color: #ffa41c;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.rating-count { color: var(--amazon-blue); font-size: 0.8rem; margin-left: 5px; }
+
+.item-price {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.item-price .symbol { font-size: 0.8rem; margin-top: 4px; font-weight: 600; }
+.item-price .whole { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.item-price .decimal { font-size: 0.8rem; margin-top: 4px; font-weight: 600; }
+
+/* Prime Badge */
+.prime-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--amazon-blue);
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+}
+
+/* UIverse Style Button */
+.add-cart-btn {
+  margin-top: auto;
+  background: var(--amazon-gold);
+  border: 1px solid #fcd200;
+  padding: 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
+}
+
+.add-cart-btn:hover {
+  background: #f7ca00;
+  box-shadow: 0 4px 10px rgba(213, 217, 217, 0.8);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+8. CART PAGE (Sleek List)
+========================================
+*/
+.cart-page {
+  display: flex;
+  gap: 25px;
+  padding: 30px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.cart-main {
+  flex: 3;
+  background: white;
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.cart-header-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.cart-divider { border: none; border-bottom: 1px solid #ddd; margin-bottom: 20px; }
+
+.cart-row {
+  display: flex;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+  gap: 20px;
+  transition: var(--transition-fast);
+}
+
+.cart-row:hover { background: #fafafa; }
+
+.cart-img-box img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+.cart-details-box {
+  flex: 1;
+}
+
+.row-top { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.row-top h3 { font-size: 1.1rem; font-weight: 500; }
+.row-price { font-size: 1.2rem; font-weight: 700; }
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.quantity-toggle {
+  display: flex;
+  align-items: center;
+  background: #f0f2f2;
+  border-radius: 8px;
+  padding: 2px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.quantity-toggle button {
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.quantity-toggle button:hover { background: #e3e6e6; }
+.quantity-toggle span { width: 30px; text-align: center; font-weight: 600; }
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--amazon-blue);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.delete-btn:hover { text-decoration: underline; color: #c45500; }
+
+/* Cart Sidebar Summary */
+.cart-sidebar {
+  flex: 1;
+}
+
+.summary-card {
+  background: white;
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 100px;
+}
+
+.subtotal-info { font-size: 1.1rem; margin-bottom: 20px; }
+
+.proceed-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--amazon-gold);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.proceed-btn:hover:not(:disabled) {
+  background: var(--amazon-orange);
+  box-shadow: var(--shadow-glow);
+}
+
+.proceed-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ========================================
+9. SIDE MENU (Glassmorphism Drawer)
+========================================
+*/
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(4px);
+}
+
+.menu-overlay.active { opacity: 1; visibility: visible; }
+
+.side-menu-drawer {
+  position: fixed;
+  top: 0;
+  left: -400px;
+  width: 360px;
+  height: 100vh;
+  background: white;
+  z-index: 2001;
+  transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  box-shadow: 20px 0 50px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.side-menu-drawer.active { left: 0; }
+
+.menu-header {
+  background: var(--amazon-light-navy);
+  color: white;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.close-trigger {
+  position: absolute;
+  right: -50px;
+  top: 10px;
+  color: white;
+  font-size: 2rem !important;
+  cursor: pointer;
+}
+
+.menu-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 0;
+}
+
+.menu-section { padding: 10px 30px; }
+.menu-section h3 { font-size: 1.1rem; margin-bottom: 10px; color: #111; }
+.menu-section p {
+  padding: 12px 0;
+  color: #444;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition-fast);
+}
+
+.menu-section p:hover { color: var(--amazon-orange); transform: translateX(5px); }
+.menu-scroll-area hr { border: none; border-bottom: 1px solid #eee; margin: 10px 0; }
+
+/* ========================================
+10. PAYMENT & CHECKOUT (Clean UX)
+========================================
+*/
+.payment-page {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.checkout-form-container {
+  flex: 2;
+  background: white;
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.form-section { margin-top: 30px; }
+.form-section h3 { margin-bottom: 15px; color: #c45500; font-size: 1.2rem; }
+
+.input-field { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+.input-field label { font-weight: 600; font-size: 0.9rem; }
+.input-field input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: var(--transition-fast);
+}
+
+.input-field input:focus { border-color: var(--amazon-orange); outline: none; box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.1); }
+
+.form-row { display: flex; gap: 20px; }
+.form-row .input-field { flex: 1; }
+
+.checkout-summary-container { flex: 1; }
+.summary-sticky {
+  background: #fdfdfd;
+  padding: 25px;
+  border-radius: var(--border-radius);
+  border: 1px solid #ddd;
+  position: sticky;
+  top: 100px;
+}
+
+.summary-total { font-size: 1.4rem; font-weight: 700; margin: 15px 0; color: #B12704; }
+
+.place-order-btn {
+  width: 100%;
+  padding: 15px;
+  background: #FFD814;
+  border: 1px solid #FCD200;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.place-order-btn:hover:not(.disabled) { background: #f7ca00; }
+.place-order-btn.disabled { background: #eff1f3; color: #a7abb0; cursor: not-allowed; border-color: #d5d9d9; }
+
+/* Success Overlay */
+.success-overlay {
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.success-icon { font-size: 100px !important; color: #008a00; animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+/* ========================================
+11. FOOTER (Deep Contrast)
+========================================
+*/
+.amazon-footer {
+  background: var(--amazon-navy);
+  color: white;
+  margin-top: 50px;
+}
+
+.back-to-top {
+  background: #37475a;
+  text-align: center;
+  padding: 15px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.back-to-top:hover { background: #485769; }
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  gap: 40px;
+}
+
+.f-col h4 { margin-bottom: 20px; font-weight: 700; }
+.f-col p { font-size: 0.85rem; color: #DDD; margin-bottom: 10px; cursor: pointer; }
+.f-col p:hover { text-decoration: underline; }
+
+.footer-brand {
+  border-top: 1px solid #3a4553;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.footer-brand img { width: 80px; margin-bottom: 20px; }
+
+.legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; font-size: 0.75rem; color: #DDD; }
+
+/* ========================================
+12. ANIMATIONS & SKELETONS
+========================================
+*/
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+.skeleton-box {
+  background: #f6f7f8;
+  background-image: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 104px;
+  animation: shimmer 1.5s linear infinite forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ========================================
+13. SEARCH SUGGESTIONS (Floating UI)
+========================================
+*/
+.search-suggestions-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  box-shadow: var(--shadow-lg);
+  border-radius: 0 0 8px 8px;
+  border: 1px solid #eee;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  color: #333;
+}
+
+.suggestion-item:hover {
+  background: #f5f5f5;
+}
+
+/* ========================================
+14. RECENTLY VIEWED (Horizontal List)
+========================================
+*/
+.recently-viewed-section {
+    padding: 40px 0;
+    animation: fadeIn 1s ease;
+}
+
+.recent-items-row {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.recent-item-thumb {
+    min-width: 120px;
+    height: 120px;
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.recent-item-thumb:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-5px);
+}
+
+.recent-item-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* ========================================
+15. RESPONSIVE QUERIES
+========================================
+*/
+@media (max-width: 1024px) {
+  .footer-cols { grid-template-columns: repeat(2, 1fr); }
+  .cart-page { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+  .desktop-only { display: none; }
+  .navbar { padding: 10px; gap: 10px; }
+  .nav-logo { width: 70px; }
+  .hero-section { height: 400px; }
+  .home-grid-wrapper { margin-top: -150px; padding: 0 15px; }
+  .featured-quads { grid-template-columns: 1fr; }
+  .payment-page { flex-direction: column; padding: 20px; }
+}
+
+/* UIverse Specific Button Creativity */
+.primary-btn {
+  --color: var(--amazon-orange);
+  padding: 0.8em 1.7em;
+  background-color: transparent;
+  border-radius: .3em;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .5s;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1px solid var(--color);
+  text-transform: uppercase;
+  color: var(--color);
+  z-index: 1;
+}
+
+.primary-btn::before, .primary-btn::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 50px;
+  transform: translate(-50%, -50%);
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  background-color: var(--color);
+  transition: 1s ease;
+}
+
+.primary-btn::before {
+  top: -1em;
+  left: -1em;
+}
+
+.primary-btn::after {
+  left: calc(100% + 1em);
+  top: calc(100% + 1em);
+}
+
+.primary-btn:hover { color: white; }
+.primary-btn:hover::before, .primary-btn:hover::after {
+  height: 410px;
+  width: 410px;
+}
+
+.primary-btn:active { filter: brightness(.8); }
